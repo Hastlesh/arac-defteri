@@ -13,7 +13,7 @@ final class Kopru: NSObject, IosKopru {
     #if DEBUG
     private let seritBirimi = "ca-app-pub-3940256099942544/2435281174"
     #else
-    private let seritBirimi = "ca-app-pub-3940256099942544/2435281174" // TEST — gerçek birim yazılacak
+    private let seritBirimi = "ca-app-pub-6396011409934303/5269423253"
     #endif
     private var reklamBasladi = false
     private var izinSoruluyor = false

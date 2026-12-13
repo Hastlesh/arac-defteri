@@ -30,7 +30,7 @@ targets:
         # Apple takip izni penceresindeki açıklama (reklam için zorunlu)
         NSUserTrackingUsageDescription: "Reklamların sana daha uygun olması için kullanılır. İzin vermesen de uygulamanın tamamı ücretsiz çalışır."
         # Google Mobile Ads: AdMob "Araç Defteri iOS" uygulama kimliği
-        GADApplicationIdentifier: ca-app-pub-3940256099942544~1458002511  # TEST — AdMob uygulaması açılınca değiştir
+        GADApplicationIdentifier: ca-app-pub-6396011409934303~9208668265
         SKAdNetworkItems:
           - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
     settings:
