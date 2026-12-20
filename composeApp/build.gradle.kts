@@ -61,8 +61,8 @@ android {
         applicationId = "com.celikgames.aracdefteri"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         // AdMob "Arac Defteri" (Android ~2240256035, 2026-12-13): YALNIZ şerit "Ana ekran serit". Debug'da Google test birimi.
         // Deneme (debug) derlemesinde Google'ın TEST birimleri — kendi reklamına tıklamak hesabı kapattırır.
         buildConfigField("boolean", "REKLAM_TEST", "false")

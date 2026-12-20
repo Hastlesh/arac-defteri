@@ -90,6 +90,7 @@ fun OzetEkrani(d: UygulamaDurum) {
                 SecimHap("${t.emoji} ${t.ad.substringBefore(" /")}", false, Renk.tur(t)) { d.git(Ekran.KayitDuzen(null, t)) }
             }
             SecimHap("➕ Diğer", false) { d.git(Ekran.KayitDuzen(null, null)) }
+            SecimHap("🧮 Yol hesabı", false) { d.git(Ekran.YolHesap) }
         }
 
         // Masraf özeti

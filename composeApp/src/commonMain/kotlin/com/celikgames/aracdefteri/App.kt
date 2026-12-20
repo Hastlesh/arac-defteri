@@ -54,6 +54,7 @@ fun App(d: UygulamaDurum) {
                             is Ekran.AracDuzen -> AracDuzenEkrani(d, e)
                             is Ekran.Araclar -> AraclarEkrani(d)
                             is Ekran.Ceza -> CezaEkrani(d)
+                        is Ekran.YolHesap -> YolHesapEkrani(d)
                         }
                     }
                     d.mesaj?.let { m ->

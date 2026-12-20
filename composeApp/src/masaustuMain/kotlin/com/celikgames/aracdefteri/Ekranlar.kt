@@ -35,6 +35,7 @@ fun main(args: Array<String>) {
         "14_koyu" to (Ornek.veri("koyu") to { _ -> }),
         "15_bos_ozet" to (Veri(araclar = listOf(Arac(1, "Toyota Corolla", "35 KL 909", YakitTuru.HIBRIT)), seciliArac = 1, ayar = Ayarlar(karsilamaGoruldu = true), sonId = 5) to { _ -> }),
         "16_diger_ekle" to (Ornek.veri() to { d -> d.git(Ekran.KayitDuzen(null, null)) }),
+        "17_yol" to (Ornek.veri() to { d -> d.git(Ekran.YolHesap) }),
     )
     val sec = args.firstOrNull() ?: "hepsi"
     senaryolar.filterKeys { sec == "hepsi" || it.contains(sec) }.forEach { (ad, s) ->

@@ -49,6 +49,7 @@ fun DigerEkrani(d: UygulamaDurum) {
         Kart(ic = 6.dp) {
             Satir("🚗", "Araçlarım", "${d.v.araclar.size} araç · seçili: ${d.arac?.ad ?: "-"}") { d.git(Ekran.Araclar) }
             Satir("🚨", "Ceza puanı", "Son 1 yılda ${d.v.cezaPuani()} puan") { d.git(Ekran.Ceza) }
+            Satir("🧮", "Yolculuk maliyeti", "Aracının tüketimiyle yol kaç TL tutar, kişi başı ne düşer") { d.git(Ekran.YolHesap) }
         }
 
         BolumBaslik("Resmî işlemler")

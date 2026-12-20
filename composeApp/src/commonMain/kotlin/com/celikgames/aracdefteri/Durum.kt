@@ -20,6 +20,7 @@ sealed class Ekran {
     data class AracDuzen(val aracId: Int?, val ilk: Boolean = false) : Ekran() { val bellek = mutableMapOf<String, Any>() }
     data object Araclar : Ekran()
     data object Ceza : Ekran()
+    data object YolHesap : Ekran()
 }
 
 class UygulamaDurum(private val kapsam: CoroutineScope) {
