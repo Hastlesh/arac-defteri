@@ -20,7 +20,7 @@ final class Kopru: NSObject, IosKopru {
     private var bekleyenSeritler: [GADBannerView] = []
 
     /// Gösterim modu (yalnız simülatör testi, CI ortam değişkeni): reklam ve takip izni penceresi yok — mağaza ekran görüntüleri için
-    static let gosterim = ProcessInfo.processInfo.environment["MESAI_GOSTERIM"] == "1"
+    static let gosterim = ProcessInfo.processInfo.environment["ARAC_ORNEK"] != nil
 
     /// Apple'ın takip izni (iOS 14.5+ zorunlu) uygulama etkinken ve 1 sn sonra BİR KEZ sorulur; cevap gelmeden hiçbir reklam yüklenmez.
     /// İzin verilmese de uygulamanın tamamı çalışır (reklam kişiselleştirilmez). Rakiplerdeki gibi tekrar tekrar sorulmaz.

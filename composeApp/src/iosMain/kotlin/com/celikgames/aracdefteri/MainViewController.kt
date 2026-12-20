@@ -22,6 +22,7 @@ fun MainViewController(kopru: IosKopru?) = ComposeUIViewController {
                 "hatirlatma" -> d.sekme = Sekme.Hatirlatmalar
                 "ceza" -> d.git(Ekran.Ceza)
                 "diger" -> d.sekme = Sekme.Diger
+                "yol" -> d.git(Ekran.YolHesap)
             }
             if (ortam("ARAC_ORNEK") == null) d.bildirimleriKur()
             NSNotificationCenter.defaultCenter.addObserverForName(UIApplicationDidEnterBackgroundNotification, null, NSOperationQueue.mainQueue) { _ -> d.hemenKaydet() }
@@ -32,7 +33,7 @@ fun MainViewController(kopru: IosKopru?) = ComposeUIViewController {
 
 /**
  * Gösterim modu — YALNIZ simülatör testinde (CI: SIMCTL_CHILD_* ortam değişkenleri). Normal açılışta bu değişkenler yoktur.
- *  ARAC_ORNEK=1 → örnek veri · ARAC_TEMA=koyu · ARAC_EKRAN=yakit|muayene|masraflar|hatirlatma|ceza|diger
+ *  ARAC_ORNEK=1 → örnek veri · ARAC_TEMA=koyu · ARAC_EKRAN=yakit|muayene|masraflar|hatirlatma|ceza|diger|yol
  */
 private fun ortam(ad: String): String? = NSProcessInfo.processInfo.environment[ad] as? String
 
