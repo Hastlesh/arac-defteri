@@ -10,6 +10,10 @@ trap 'python3 imza.py temizle' EXIT
 python3 imza.py kur $PAKETLER || exit 1
 
 read -r ANA PARCA <<< "$PAKETLER"
+# Sertifika türü: yeni "Apple Distribution" ya da eski "iPhone Distribution" — anahtarlıkta hangisi varsa
+KIMLIK="Apple Distribution"
+security find-identity -v -p codesigning | grep -q "iPhone Distribution" && ! security find-identity -v -p codesigning | grep -q "Apple Distribution" && KIMLIK="iPhone Distribution"
+echo "İmza kimliği: $KIMLIK"
 PROFIL_UYGULAMA=$(python3 -c "import json,os;print(json.load(open(os.environ['RUNNER_TEMP']+'/profiller.json'))['$ANA'])")
 PROFIL_PARCACIK=""
 [ -n "$PARCA" ] && PROFIL_PARCACIK=$(python3 -c "import json,os;print(json.load(open(os.environ['RUNNER_TEMP']+'/profiller.json'))['$PARCA'])")
@@ -19,7 +23,7 @@ hata() { echo "=== HATALAR ==="; grep -nE "(: error:|^e: |error: |What went wron
 echo "== arşiv =="
 xcodebuild archive -project "$PROJE.xcodeproj" -scheme "$PROJE" -configuration Release \
   -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/$PROJE.xcarchive" \
-  CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="$TAKIM" CODE_SIGN_IDENTITY="Apple Distribution" \
+  CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="$TAKIM" CODE_SIGN_IDENTITY="$KIMLIK" \
   PROFIL_UYGULAMA="$PROFIL_UYGULAMA" PROFIL_PARCACIK="$PROFIL_PARCACIK" > arsiv.log 2>&1 || hata arsiv.log
 tail -n 3 arsiv.log
 
@@ -33,7 +37,7 @@ cat > "$RUNNER_TEMP/disa.plist" <<EOF
   <key>destination</key><string>upload</string>
   <key>teamID</key><string>$TAKIM</string>
   <key>signingStyle</key><string>manual</string>
-  <key>signingCertificate</key><string>Apple Distribution</string>
+  <key>signingCertificate</key><string>$KIMLIK</string>
   <key>provisioningProfiles</key><dict>$PROFIL_SATIRI</dict>
   <key>uploadSymbols</key><true/>
   <key>manageAppVersionAndBuildNumber</key><false/>
